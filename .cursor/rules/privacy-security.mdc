@@ -1,0 +1,86 @@
+---
+description: Privacy, security, git, and media standards — no credentials, no personal info, env vars for all sensitive data
+alwaysApply: true
+---
+
+# Privacy & Security Standards
+
+## Privacy Rules
+
+- **Never** include author name, email, or personal information in any code or comments
+- **Never** add `@author`, `@email`, or any personal identity tags
+- **Never** include machine-specific paths or system information
+- If personal information is detected in code, immediately warn and suggest anonymous alternatives
+- README files must use placeholder contact info — no real names or emails
+
+## Security Rules — Sensitive Data
+
+Always use environment variables for: API keys, passwords, tokens, database URLs, secret keys, and all credentials.
+
+```python
+# ❌ BAD
+API_KEY = "sk-abc123..."
+DB_URL = "postgres://admin:hunter2@localhost/mydb"
+
+# ✅ GOOD
+import os
+API_KEY = os.environ["API_KEY"]
+DB_URL = os.environ["DATABASE_URL"]
+```
+
+```typescript
+// ❌ BAD
+const apiKey = "sk-abc123...";
+const dbUrl = "postgres://admin:hunter2@localhost/mydb";
+
+// ✅ GOOD
+const apiKey = process.env.API_KEY;
+const dbUrl = process.env.DATABASE_URL;
+```
+
+Always provide a `.env.example` with placeholder values:
+
+```
+# .env.example
+API_KEY=your_api_key_here
+DATABASE_URL=your_database_url_here
+SECRET_KEY=your_secret_key_here
+```
+
+## Code Rules
+
+- Use generic, descriptive variable names — no personal branding
+- Comments describe *why*, never *who*
+- No personal contact info anywhere in source files or docs
+
+## Git Rules
+
+- Always add `.env` to `.gitignore` — never commit credential files
+- Never suggest committing `.env` or any file containing real credentials
+- Always scan for sensitive data before a commit
+- Use conventional commit messages: `feat:`, `fix:`, `chore:`, `docs:`, etc.
+- No personal information in commit messages or PR descriptions
+
+```
+# ❌ BAD commit message
+git commit -m "John's fix for the login bug"
+
+# ✅ GOOD commit message
+git commit -m "fix: resolve token validation error on login"
+```
+
+`.gitignore` must always include:
+
+```
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+```
+
+## Image & Media Rules
+
+- Always remind to strip EXIF metadata from images before publishing
+- Never embed location data (GPS coordinates) in media files
+- Use tools like `exiftool` to clear metadata: `exiftool -all= image.jpg`
